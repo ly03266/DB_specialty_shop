@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.TechanshangchengDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.TechanshangchengEntity" id="techanshangchengMap">
+        <result property="mingcheng" column="mingcheng"/>
+        <result property="tupian" column="tupian"/>
+        <result property="techanfenlei" column="techanfenlei"/>
+        <result property="chandi" column="chandi"/>
+        <result property="guige" column="guige"/>
+        <result property="baozhiqi" column="baozhiqi"/>
+        <result property="yingyangjiazhi" column="yingyangjiazhi"/>
+        <result property="zhiwuwaiguan" column="zhiwuwaiguan"/>
+        <result property="shengzhangxixing" column="shengzhangxixing"/>
+        <result property="shiyongjinji" column="shiyongjinji"/>
+        <result property="techanxiangqing" column="techanxiangqing"/>
+        <result property="price" column="price"/>
+        <result property="thumbsupNumber" column="thumbsup_number"/>
+        <result property="crazilyNumber" column="crazily_number"/>
+        <result property="storeupNumber" column="storeup_number"/>
+        <result property="discussNumber" column="discuss_number"/>
+        <result property="clicktime" column="clicktime"/>
+        <result property="onelimittimes" column="onelimittimes"/>
+        <result property="alllimittimes" column="alllimittimes"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.TechanshangchengView" >
+
+		SELECT  techanshangcheng.* FROM techanshangcheng  techanshangcheng 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.TechanshangchengView" >
+		SELECT * FROM techanshangcheng  techanshangcheng <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+    <select id="selectValue" resultType="map" >
+        SELECT ${params.xColumn}, ROUND(sum(${params.yColumn}),1) total FROM techanshangcheng
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.xColumn}
+        limit 10
+    </select>
+
+    <select id="selectTimeStatValue" resultType="map" >
+        <if test = 'params.timeStatType == "日"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m-%d') ${params.xColumn}, sum(${params.yColumn}) total FROM techanshangcheng
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m-%d')
+        </if>
+        <if test = 'params.timeStatType == "月"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m') ${params.xColumn}, sum(${params.yColumn}) total FROM techanshangcheng
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m')
+        </if>
+        <if test = 'params.timeStatType == "年"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y') ${params.xColumn}, sum(${params.yColumn}) total FROM techanshangcheng
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y')
+        </if>
+    </select>
+
+    <select id="selectGroup" resultType="map" >
+        SELECT ${params.column} , count(1) total FROM techanshangcheng
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.column}
+        limit 10
+    </select>
+
+
+
+</mapper>
